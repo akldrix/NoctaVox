@@ -46,6 +46,7 @@ const HELP: &[HelpSection] = &[
             key("<shift+C>", "Theme picker"),
             key("< , >, < . > ", "Cycle theme"),
             key("<f6>", "Reload themes from disk"),
+            key("<f8>", "Show embedded lyrics"),
             key("< \\ >", "Statistics"),
             key("<esc>", "Clear selection / reset"),
             key("<backspace>", "Clear key count"),

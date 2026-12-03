@@ -197,6 +197,37 @@ impl LongSong {
     pub fn get_path(&self, db: &mut Database) -> Result<String> {
         db.get_song_path(self.id)
     }
+
+    pub fn extract_lyrics(path: &Path) -> Result<Option<String>> {
+        let src = File::open(&path)?;
+
+        let mss = MediaSourceStream::new(Box::new(src), Default::default());
+        let mut hint = Hint::new();
+        let mut probed = get_probe().probe(&hint, mss, Default::default(), Default::default())?;
+        let mut lyrics: Option<String> = None;
+
+        let mut metadata = probed.metadata();
+
+        loop {
+            if let Some(md) = metadata.current() {
+                for tag in &md.media.tags {
+                    if let Some(std_tag) = &tag.std {
+                        if let Some(StandardTag::Lyrics(text)) = &tag.std {
+                            let text = text.trim();
+                            if !text.is_empty() && lyrics.is_none() {
+                                lyrics = Some(text.to_string());
+                            }
+                        }
+                    }
+                }
+            }
+            if metadata.is_latest() {
+                break;
+            }
+            metadata.pop();
+        }
+        Ok(lyrics)
+    }
 }
 
 impl SongInfo for LongSong {

@@ -6,7 +6,7 @@ use ratatui::{
 use crate::{
     tui::{
         ErrorMsg,
-        widgets::{KeymapGuide, PlaylistPopup, RootManager, ThemeManager, UserStats},
+        widgets::{KeymapGuide, LyricsPopup, PlaylistPopup, RootManager, ThemeManager, UserStats},
     },
     ui_state::{PopupType, UiState},
 };
@@ -22,6 +22,7 @@ impl StatefulWidget for PopupManager {
         state: &mut Self::State,
     ) {
         let popup_rect = match &state.popup.current {
+            PopupType::Lyrics => centered_rect(75, 85, area),
             PopupType::Stats => centered_rect(60, 80, area),
             PopupType::Playlist(_) => centered_rect(35, 40, area),
             PopupType::Settings(_) => centered_rect(40, 40, area),
@@ -33,6 +34,7 @@ impl StatefulWidget for PopupManager {
 
         Clear.render(popup_rect, buf);
         match &state.popup.current {
+            PopupType::Lyrics => LyricsPopup.render(popup_rect, buf, state),
             PopupType::Stats => UserStats.render(popup_rect, buf, state),
             PopupType::Playlist(_) => PlaylistPopup.render(popup_rect, buf, state),
             PopupType::Settings(_) => RootManager.render(popup_rect, buf, state),

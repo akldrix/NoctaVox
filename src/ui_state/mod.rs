@@ -1,5 +1,6 @@
 mod display_state;
 mod domain;
+mod lyrics;
 mod multi_select;
 mod player_snapshot;
 mod playlist;
@@ -16,6 +17,7 @@ use std::{sync::Arc, time::Duration};
 pub use display_state::DisplayState;
 pub use domain::{AlbumSort, Mode, NodeKey, Pane, Root, RowKind, SidebarRow, TableSort};
 use indexmap::IndexMap;
+pub use lyrics::LyricsState;
 pub use player_snapshot::PlayerSnapshot;
 pub use playlist::PlaylistAction;
 pub use popup::PopupType;

@@ -118,6 +118,9 @@ pub enum Action {
     ShowStats,
     ShowKeymaps,
 
+    ShowLyrics,
+    LyricsScroll(Incrementor),
+
     ClosePopup,
 
     // Errors, Convenience & Other

@@ -89,6 +89,10 @@ impl NoctaVox {
             Action::ClosePopup      => self.ui.close_popup(),
             Action::SoftReset       => self.ui.soft_reset(),
             Action::UpdateLibrary   => self.update_library()?,
+            Action::ShowLyrics => self.ui.show_lyrics_popup()?,
+            Action::LyricsScroll(direction) => {
+                self.ui.scroll_lyrics(direction);
+                }
             Action::QUIT            => self.ui.set_mode(Mode::QUIT),
 
             Action::ViewSettings    => self.activate_settings(),

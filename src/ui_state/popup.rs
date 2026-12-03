@@ -3,7 +3,7 @@ use ratatui_textarea::TextArea;
 
 use crate::{
     get_random_playlist_idea,
-    ui_state::{Pane, SettingsMode, UiState, new_textarea, playlist::PlaylistAction},
+    ui_state::{LyricsState, Pane, SettingsMode, UiState, new_textarea, playlist::PlaylistAction},
 };
 
 #[derive(PartialEq, Clone)]
@@ -15,6 +15,7 @@ pub enum PopupType {
     Playlist(PlaylistAction),
     ThemeManager,
     KeymapGuide,
+    Lyrics,
 }
 
 pub struct PopupState {
@@ -22,6 +23,7 @@ pub struct PopupState {
     pub input: TextArea<'static>,
     pub selection: ListState,
     pub cached: Pane,
+    pub lyrics: LyricsState,
 }
 
 impl PopupState {
@@ -31,6 +33,7 @@ impl PopupState {
             input: new_textarea(""),
             selection: ListState::default(),
             cached: Pane::Popup,
+            lyrics: LyricsState::default(),
         }
     }
 

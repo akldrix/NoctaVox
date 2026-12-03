@@ -81,6 +81,7 @@ fn global_commands(key: &KeyEvent, state: &UiState, mut buf_count: usize) -> Opt
             (X, Char('=')) => Some(Action::GoToNowPlaying),
             (_, Char('\\')) => Some(Action::ShowStats),
             (_, Char('?')) => Some(Action::ShowKeymaps),
+            (X, F(8)) => Some(Action::ShowLyrics),
 
             (_, Char('+')) => Some(Action::VolumeShift(VOLUME_STEP)),
             (_, Char('-')) => Some(Action::VolumeShift(-VOLUME_STEP)),
@@ -238,6 +239,7 @@ fn handle_fullscreen(key: &KeyEvent) -> Option<Action> {
     let action = match (key.modifiers, key.code) {
         (X, Char(' ')) => Action::TogglePlayback,
         (X, F(6)) => Action::ThemeRefresh,
+        (X, F(8)) => Action::ShowLyrics,
 
         (X, Char('n')) => Action::Seek(*SEEK_SMALL),
         (_, Char('N')) => Action::Seek(*SEEK_LARGE),
@@ -270,6 +272,7 @@ fn handle_popup(key: &KeyEvent, popup: &PopupType) -> Option<Action> {
         PopupType::Playlist(p) => handle_playlist(key, p),
         PopupType::ThemeManager => handle_themeing(key),
         PopupType::KeymapGuide => handle_themeing(key),
+        PopupType::Lyrics => handle_lyrics(key),
         _ => Some(Action::ClosePopup),
     }
 }
@@ -345,5 +348,16 @@ pub fn next_event() -> Result<Option<Event>> {
     match event::poll(timing().refresh_rate)? {
         true => Ok(Some(event::read()?)),
         false => Ok(None),
+    }
+}
+fn handle_lyrics(key: &KeyEvent) -> Option<Action> {
+    match key.code {
+        Esc => Some(Action::ClosePopup),
+
+        Up | Char('k') => Some(Action::LyricsScroll(Incrementor::Up)),
+
+        Down | Char('j') => Some(Action::LyricsScroll(Incrementor::Down)),
+
+        _ => None,
     }
 }
