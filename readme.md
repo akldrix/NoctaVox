@@ -84,7 +84,7 @@ to scan. Roots can be added or removed from this menu at anytime via the `` `
 **Search:** `/`  
 **Add to queue**: `q`  
 **Reload library:** `F5` or `Ctrl`+`u`  
-**Reload theme:** `F6`
+**Reload theme:** `F6`  
 **Show current playing song lyrics:** `F8` 
 **Toggle minimal mode:** `m`  
 **Keymap guide:** `?`
